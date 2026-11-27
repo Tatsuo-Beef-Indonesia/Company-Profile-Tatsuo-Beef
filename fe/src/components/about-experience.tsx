@@ -84,6 +84,10 @@ const peoplePrinciples = [
 const partners = [
   ["Aerofood ACS — Garuda Indonesia Group", "aerofood-acs"],
   ["Waroeng Steak & Shake", "waroeng-steak"],
+  ["JW Marriott — Marriott International", "jwmarriot"],
+  ["Daima Hotel", "daimahotel"],
+  ["BW Kemayoran Hotel & Convention", "bwhotel"],
+  ["Artisan Kuliner Group", "artisankulinergroup"],
   ["Kanzler", "kanzler"],
   ["Mie Gacoan", "mie-gacoan"],
   ["Waroeng SS", "waroeng-ss"],
