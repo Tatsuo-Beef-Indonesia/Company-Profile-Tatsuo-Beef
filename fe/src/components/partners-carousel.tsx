@@ -3,7 +3,48 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const partners = [
+type Partner = {
+  name: string;
+  image: string;
+  width: number;
+  height: number;
+  /** Light logo on a transparent background: needs a dark plate. */
+  dark?: boolean;
+};
+
+const partners: Partner[] = [
+  {
+    name: "Aerofood ACS — Garuda Indonesia Group",
+    image: "aerofoodacs",
+    width: 638,
+    height: 478,
+  },
+  {
+    name: "JW Marriott — Marriott International",
+    image: "jwmarriot",
+    width: 600,
+    height: 600,
+  },
+  {
+    name: "Waroeng Steak Indonesia",
+    image: "waroengsteakindonesia",
+    width: 860,
+    height: 277,
+    dark: true,
+  },
+  { name: "Daima Hotel", image: "daimahotel", width: 400, height: 400 },
+  {
+    name: "BW Kemayoran Hotel & Convention",
+    image: "bwhotel",
+    width: 860,
+    height: 860,
+  },
+  {
+    name: "Artisan Kuliner Group",
+    image: "artisankulinergroup",
+    width: 512,
+    height: 512,
+  },
   { name: "Kanzler", image: "kanzler", width: 500, height: 500 },
   {
     name: "Mie Gacoan",
@@ -99,7 +140,9 @@ export default function PartnersCarousel() {
                     className="partner-logo-item"
                     aria-hidden={index >= partners.length ? true : undefined}
                   >
-                    <div className="partner-logo-frame">
+                    <div
+                      className={`partner-logo-frame${partner.dark ? " is-dark" : ""}`}
+                    >
                       <Image
                         src={`/images/partners/${partner.image}.webp`}
                         alt={
