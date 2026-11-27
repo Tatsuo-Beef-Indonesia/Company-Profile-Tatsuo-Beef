@@ -2803,6 +2803,11 @@ body:has(dialog[open]) {
   justify-content: center;
   mix-blend-mode: multiply;
 }
+.partner-logo-frame.is-dark {
+  padding: 34px 26px;
+  background: #24251f;
+  mix-blend-mode: normal;
+}
 .partner-logo-frame > img {
   display: block;
   width: 100%;
