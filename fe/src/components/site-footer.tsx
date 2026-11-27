@@ -1,179 +1,144 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "./icons";
 import { company, whatsapp } from "@/lib/company";
 
-const navigation = [
-  ["Tentang kami", "/tentang"],
-  ["Pilihan produk", "/produk"],
-  ["Distribusi", "/distribusi"],
-];
+const productLinks = [
+  ["Tenderloin Meltique", "/produk/tenderloin-meltique"],
+  ["Shortplate Beef", "/produk/shortplate-beef"],
+  ["Buntut Center Cut", "/produk/buntut-center-cut"],
+  ["Boneless Dada Ayam", "/produk/boneless-dada-ayam"],
+  ["Semua Produk", "/produk"],
+] as const;
 
-function ContactIcon({ type }: { type: "phone" | "email" | "location" }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.35"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {type === "phone" ? (
-        <path d="m8 3 2.5 4.5-2.2 2.2a16 16 0 0 0 6 6l2.2-2.2L21 16v3a2 2 0 0 1-2.2 2C10.6 20.2 3.8 13.4 3 5.2A2 2 0 0 1 5 3h3Z" />
-      ) : type === "email" ? (
-        <>
-          <rect x="3" y="5" width="18" height="14" rx="1.5" />
-          <path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6" />
-        </>
-      ) : (
-        <>
-          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
-          <circle cx="12" cy="10" r="2.3" />
-        </>
-      )}
-    </svg>
-  );
-}
+const companyLinks = [
+  ["Beranda", "/"],
+  ["Tentang Kami", "/tentang"],
+  ["Distribusi", "/distribusi"],
+  ["Kontak", "/kontak"],
+] as const;
+
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function SiteFooter() {
+  const primarySales = company.sales[0];
+  const { solo, jakarta } = company.locations;
+
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-top">
-          <div className="footer-brand-block">
+    <footer className="ember-footer">
+      <div className="ember-footer-inner">
+        <div className="ember-footer-top">
+          <div className="ember-footer-brand">
             <Link
-              className="footer-brand-logo"
+              className="ember-footer-logo"
               href="/"
               aria-label="Tatsuo Beef — Beranda"
             >
               <Image
-                src="/images/logo-original.jpg"
+                src="/images/logo-horizontal-transparent.svg"
                 alt="Tatsuo Beef"
                 width={1600}
                 height={703}
-                sizes="190px"
+                sizes="170px"
               />
             </Link>
-            <div className="footer-social">
-              <p>Follow us on social media</p>
-              <div className="footer-social-links">
-                <a
-                  href={company.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram Tatsuo Beef — bosdagingsolo"
+            <p>
+              Mitra pengadaan daging sapi, ayam, dan bahan pangan pilihan untuk
+              restoran, hotel, dan katering di Indonesia.
+            </p>
+            <div className="ember-footer-social">
+              <a
+                href={company.social.instagram}
+                {...external}
+                aria-label="Instagram Tatsuo Beef"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  aria-hidden="true"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                  >
-                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle
-                      cx="17.4"
-                      cy="6.8"
-                      r="1"
-                      fill="currentColor"
-                      stroke="none"
-                    />
-                  </svg>
-                </a>
-                <a
-                  href={company.social.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TikTok Tatsuo Beef — bosdagingsolo"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.4"
+                    cy="6.8"
+                    r="1"
                     fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M15.7 3h-3.2v12.2a2.7 2.7 0 1 1-2.3-2.7V9.3a5.9 5.9 0 1 0 5.5 5.9V9a8 8 0 0 0 4.8 1.6V7.4A4.9 4.9 0 0 1 15.7 3Z" />
-                  </svg>
-                </a>
-              </div>
+                    stroke="none"
+                  />
+                </svg>
+              </a>
+              <a
+                href={company.social.tiktok}
+                {...external}
+                aria-label="TikTok Tatsuo Beef"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M15.7 3h-3.2v12.2a2.7 2.7 0 1 1-2.3-2.7V9.3a5.9 5.9 0 1 0 5.5 5.9V9a8 8 0 0 0 4.8 1.6V7.4A4.9 4.9 0 0 1 15.7 3Z" />
+                </svg>
+              </a>
+              <a
+                href={whatsapp(company.inquiry, primarySales.number)}
+                {...external}
+                aria-label="WhatsApp Tatsuo Beef"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z" />
+                </svg>
+              </a>
             </div>
           </div>
-          <div className="footer-contact-details">
-            <div className="footer-contact-item footer-phones">
-              <ContactIcon type="phone" />
-              <div>
-                <h3>Telepon</h3>
-                {company.sales.map((sales) => (
-                  <a
-                    key={sales.number}
-                    href={whatsapp(company.inquiry, sales.number)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {sales.phone}{" "}
-                    <span>
-                      — {sales.name} · {sales.role}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="footer-contact-item footer-email">
-              <ContactIcon type="email" />
-              <div>
-                <h3>Email</h3>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
-              </div>
-            </div>
-            <div className="footer-contact-item footer-locations">
-              <ContactIcon type="location" />
-              <div>
-                <h3>Temukan Kami</h3>
-                {Object.values(company.locations).map((location) => (
-                  <a
-                    className="footer-location-link"
-                    key={location.city}
-                    href={location.maps}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${location.city} — ${location.role}, buka di Google Maps`}
-                  >
-                    <strong>
-                      {location.city} <span>↗</span>
-                    </strong>
-                    <small>{location.role}</small>
-                    <span className="footer-location-address">
-                      {location.address}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="footer-connect">
-            <span className="eyebrow">EXPLORE TATSUO</span>
-            {[...navigation, ["Hubungi kami", "/kontak"]].map(
-              ([label, href]) => (
+
+          <nav className="ember-footer-columns" aria-label="Footer">
+            <div>
+              <h3>Produk</h3>
+              {productLinks.map(([label, href]) => (
                 <Link key={href} href={href}>
                   {label}
-                  <Arrow diagonal />
                 </Link>
-              ),
-            )}
-          </div>
+              ))}
+            </div>
+            <div>
+              <h3>Perusahaan</h3>
+              {companyLinks.map(([label, href]) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+            <div className="ember-footer-locations">
+              <h3>Lokasi</h3>
+              {[solo, jakarta].map((location) => (
+                <a
+                  key={location.city}
+                  href={location.maps}
+                  {...external}
+                  aria-label={`${location.city} — ${location.role}, buka di Google Maps`}
+                >
+                  <strong>
+                    {location.city} · {location.label} ↗
+                  </strong>
+                  <span>{location.address}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
-        <div className="footer-wordmark" aria-hidden="true">
-          TATSUO BEEF<span>®</span>
+
+        <div className="ember-footer-bottom">
+          <span>Selected with care. Delivered with pride.</span>
+          <span>{company.name} ©2026. All Rights Reserved</span>
         </div>
-        <div className="footer-bottom">
-          <span>© 2026 {company.name}</span>
-          <span>SELECTED WITH CARE. DELIVERED WITH PRIDE.</span>
-          <a href="#">
-            Kembali ke atas <Arrow className="arrow-up" />
-          </a>
-        </div>
+      </div>
+      <div className="ember-footer-bg" aria-hidden="true">
+        <Image
+          src="/images/footer-meat-dome.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={90}
+        />
       </div>
     </footer>
   );
