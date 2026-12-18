@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ContactExperience from "@/components/contact-experience";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import "./contact.css";
 
 export const metadata: Metadata = {
@@ -10,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactExperience />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Kontak", "/kontak"]])} />
+      <ContactExperience />
+    </>
+  );
 }
