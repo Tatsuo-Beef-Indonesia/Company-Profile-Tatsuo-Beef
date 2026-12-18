@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Arrow } from "@/components/icons";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { getProduct, products } from "@/lib/products";
 import { whatsapp } from "@/lib/company";
 import "../selection.css";
@@ -71,6 +73,12 @@ async function ProductContent({ params }: Props) {
   );
   return (
     <main id="main" className="selection-page selection-detail-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          ["Produk", "/produk"],
+          [product.name, `/produk/${product.slug}`],
+        ])}
+      />
       <article className="container">
         <Link className="selection-back" href="/produk#koleksi">
           <Arrow /> Semua produk
