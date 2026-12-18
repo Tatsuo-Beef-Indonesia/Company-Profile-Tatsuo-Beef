@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import LandingV2 from "@/components/landing-v2";
 import "./landing-v2.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
