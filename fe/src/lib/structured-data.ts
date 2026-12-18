@@ -94,3 +94,20 @@ export const websiteJsonLd = {
 /** Serialise for a <script type="application/ld+json">, escaping `<`. */
 export const toJsonLdScript = (data: unknown) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
+
+/**
+ * schema.org BreadcrumbList for a page, starting from the homepage.
+ * `trail` lists the crumbs after "Beranda" as [name, path] pairs.
+ */
+export const breadcrumbJsonLd = (trail: [name: string, path: string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [["Beranda", "/"] as const, ...trail].map(
+    ([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: `${siteUrl}${path === "/" ? "" : path}`,
+    }),
+  ),
+});
