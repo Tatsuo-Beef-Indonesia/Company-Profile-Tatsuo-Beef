@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { articles, getArticle, type Article } from "@/lib/articles";
-import { toJsonLdScript } from "@/lib/structured-data";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { Arrow } from "@/components/icons";
 import "./article.css";
 
@@ -63,11 +64,12 @@ async function ArticleContent({ params }: Props) {
   const related = relatedArticles(article);
   return (
     <main id="main" className="tatsuo-article-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: toJsonLdScript(articleJsonLd(article)),
-        }}
+      <JsonLd data={articleJsonLd(article)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          ["Artikel", "/artikel"],
+          [article.title, `/artikel/${article.slug}`],
+        ])}
       />
       <article>
         <header className="container tatsuo-article-header">
