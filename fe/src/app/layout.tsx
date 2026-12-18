@@ -6,6 +6,11 @@ import "./pages.css";
 import "./footer.css";
 import "./mobile.css";
 import SiteFrame from "@/components/site-frame";
+import {
+  organizationJsonLd,
+  toJsonLdScript,
+  websiteJsonLd,
+} from "@/lib/structured-data";
 
 const display = localFont({
   src: "./fonts/TrajanPro3-Regular.woff2",
@@ -74,6 +79,12 @@ export default function RootLayout({
       className={`${display.variable} ${editorial.variable} ${sans.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: toJsonLdScript([organizationJsonLd, websiteJsonLd]),
+          }}
+        />
         <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
