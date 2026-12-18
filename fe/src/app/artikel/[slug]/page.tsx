@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { articles, getArticle } from "@/lib/articles";
+import { articles, getArticle, type Article } from "@/lib/articles";
+import { toJsonLdScript } from "@/lib/structured-data";
 import { Arrow } from "@/components/icons";
 import "./article.css";
 
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${article.title} — Jurnal Tatsuo`,
     description: article.excerpt,
     alternates: { canonical: `/artikel/${article.slug}` },
-    robots: { index: false, follow: true },
     openGraph: {
       title: article.title,
       description: article.excerpt,
       type: "article",
+      publishedTime: article.publishedAt,
       images: [{ url: article.image, alt: article.imageAlt }],
     },
   };
@@ -42,7 +43,7 @@ function ArticlePlaceholder() {
   return (
     <main id="main" className="tatsuo-article-page" aria-busy="true">
       <header className="container tatsuo-article-header">
-        <Link className="tatsuo-article-back" href="/#artikel">
+        <Link className="tatsuo-article-back" href="/artikel">
           <Arrow className="tatsuo-back-arrow" /> Kembali ke artikel
         </Link>
         <h1>Catatan dari dapur.</h1>
@@ -59,12 +60,18 @@ function ArticlePlaceholder() {
 async function ArticleContent({ params }: Props) {
   const article = getArticle((await params).slug);
   if (!article) notFound();
-  const related = articles.filter(({ slug }) => slug !== article.slug);
+  const related = relatedArticles(article);
   return (
     <main id="main" className="tatsuo-article-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: toJsonLdScript(articleJsonLd(article)),
+        }}
+      />
       <article>
         <header className="container tatsuo-article-header">
-          <Link className="tatsuo-article-back" href="/#artikel">
+          <Link className="tatsuo-article-back" href="/artikel">
             <Arrow className="tatsuo-back-arrow" /> Kembali ke artikel
           </Link>
           <div className="tatsuo-article-meta">
@@ -73,9 +80,7 @@ async function ArticleContent({ params }: Props) {
           </div>
           <h1>{article.title}</h1>
           <p>{article.excerpt}</p>
-          <span className="tatsuo-article-sample">
-            JURNAL TATSUO · ARTIKEL CONTOH
-          </span>
+          <span className="tatsuo-article-sample">JURNAL TATSUO</span>
         </header>
         <figure className="container tatsuo-article-figure">
           <Image
@@ -102,7 +107,7 @@ async function ArticleContent({ params }: Props) {
             <span>CATATAN UNTUK DAPUR ANDA</span>
             <p>{article.takeaway}</p>
           </aside>
-          <Link className="tatsuo-article-back" href="/#artikel">
+          <Link className="tatsuo-article-back" href="/artikel">
             <Arrow className="tatsuo-back-arrow" /> Kembali ke catatan dari
             dapur
           </Link>
@@ -138,4 +143,31 @@ async function ArticleContent({ params }: Props) {
       </section>
     </main>
   );
+}
+
+/** The next two articles in the journal, wrapping around at the end. */
+function relatedArticles(article: Article) {
+  const index = articles.findIndex(({ slug }) => slug === article.slug);
+  return [1, 2]
+    .map((step) => articles[(index + step) % articles.length])
+    .filter(({ slug }) => slug !== article.slug);
+}
+
+function articleJsonLd(article: Article) {
+  const url = `https://tatsuobeef.co.id/artikel/${article.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    image: [`https://tatsuobeef.co.id${article.image}`],
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    articleSection: article.category,
+    inLanguage: "id-ID",
+    mainEntityOfPage: url,
+    url,
+    author: { "@id": "https://tatsuobeef.co.id/#organization" },
+    publisher: { "@id": "https://tatsuobeef.co.id/#organization" },
+  };
 }
