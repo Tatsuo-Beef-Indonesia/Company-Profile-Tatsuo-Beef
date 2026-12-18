@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import AboutExperience from "@/components/about-experience";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import "./about.css";
 import "./about-chapters.css";
 
@@ -11,5 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutExperience />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Tentang Kami", "/tentang"]])} />
+      <AboutExperience />
+    </>
+  );
 }
