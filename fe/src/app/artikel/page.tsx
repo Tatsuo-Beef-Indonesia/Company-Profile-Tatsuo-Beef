@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import JournalPreview from "@/components/journal-preview";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Artikel & Inspirasi — Jurnal Tatsuo",
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   return (
     <main id="main">
+      <JsonLd data={breadcrumbJsonLd([["Artikel", "/artikel"]])} />
       <JournalPreview variant="index" />
     </main>
   );
