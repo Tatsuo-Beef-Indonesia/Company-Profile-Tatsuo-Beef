@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Arrow } from "@/components/icons";
+import JsonLd from "@/components/json-ld";
 import ProductCatalog from "@/components/product-catalog";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { products } from "@/lib/products";
 import { whatsapp } from "@/lib/company";
 import "./selection.css";
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <main id="main" className="selection-page">
+      <JsonLd data={breadcrumbJsonLd([["Produk", "/produk"]])} />
       <section className="catalog-cover" aria-labelledby="selection-heading">
         <div className="container catalog-cover-inner">
           <div className="catalog-cover-kicker">
