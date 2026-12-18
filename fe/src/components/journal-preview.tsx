@@ -5,12 +5,27 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { articles } from "@/lib/articles";
+import { articles as allArticles, type Article } from "@/lib/articles";
 import { Arrow } from "./icons";
 import "./journal.css";
 
-export default function JournalPreview() {
+type Props = {
+  /** "home": latest three + link to all. "index": every article, page title. */
+  variant?: "home" | "index";
+};
+
+/** Split into rows of three: one feature card beside two side cards. */
+const toRows = (list: Article[]) =>
+  Array.from({ length: Math.ceil(list.length / 3) }, (_, i) =>
+    list.slice(i * 3, i * 3 + 3),
+  );
+
+export default function JournalPreview({ variant = "home" }: Props) {
   const root = useRef<HTMLElement>(null);
+  const isIndex = variant === "index";
+  const articles = isIndex ? allArticles : allArticles.slice(0, 3);
+  const Heading = isIndex ? "h1" : "h2";
+  const CardTitle = isIndex ? "h2" : "h3";
   useEffect(() => {
     const element = root.current;
     if (!element) return;
@@ -98,19 +113,19 @@ export default function JournalPreview() {
   return (
     <section
       ref={root}
-      id="artikel"
-      className="journal-section"
+      id={isIndex ? undefined : "artikel"}
+      className={`journal-section${isIndex ? " journal-index" : ""}`}
       aria-labelledby="journal-heading"
     >
       <div className="container journal-inner">
         <header className="journal-heading">
           <div>
             <span className="journal-kicker">ARTIKEL &amp; INSPIRASI</span>
-            <h2 id="journal-heading">
+            <Heading id="journal-heading">
               Catatan
               <br />
               <em>dari dapur.</em>
-            </h2>
+            </Heading>
           </div>
           <p>
             Tentang bahan yang dipilih,
@@ -120,50 +135,63 @@ export default function JournalPreview() {
             dan usaha yang terus tumbuh.
           </p>
         </header>
-        <div className="journal-grid">
-          {articles.map((article, index) => (
-            <article
-              key={article.slug}
-              className={`journal-card ${index === 0 ? "journal-feature" : "journal-side"}`}
-            >
-              <Link
-                className="journal-card-link"
-                href={`/artikel/${article.slug}`}
-              >
-                <div className="journal-image">
-                  <Image
-                    src={article.image}
-                    alt={article.imageAlt}
-                    width={1200}
-                    height={900}
-                    sizes={
-                      index === 0
-                        ? "(max-width: 760px) 100vw, 48vw"
-                        : "(max-width: 760px) 35vw, 22vw"
-                    }
-                  />
-                  <span className="journal-number" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                </div>
-                <div className="journal-copy">
-                  <div className="journal-meta">
-                    <span>{article.category}</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h3>{article.title}</h3>
-                  <p>{article.excerpt}</p>
-                  <span className="journal-read">
-                    Baca cerita{" "}
-                    <span>
-                      <Arrow diagonal />
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
+        {toRows(articles).map((row, rowIndex) => (
+          <div className="journal-grid" key={row[0].slug}>
+            {row.map((article, indexInRow) => {
+              const index = rowIndex * 3 + indexInRow;
+              return (
+                <article
+                  key={article.slug}
+                  className={`journal-card ${indexInRow === 0 ? "journal-feature" : "journal-side"}`}
+                >
+                  <Link
+                    className="journal-card-link"
+                    href={`/artikel/${article.slug}`}
+                  >
+                    <div className="journal-image">
+                      <Image
+                        src={article.image}
+                        alt={article.imageAlt}
+                        width={1200}
+                        height={900}
+                        sizes={
+                          indexInRow === 0
+                            ? "(max-width: 760px) 100vw, 48vw"
+                            : "(max-width: 760px) 35vw, 22vw"
+                        }
+                      />
+                      <span className="journal-number" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="journal-copy">
+                      <div className="journal-meta">
+                        <span>{article.category}</span>
+                        <span>{article.readTime}</span>
+                      </div>
+                      <CardTitle>{article.title}</CardTitle>
+                      <p>{article.excerpt}</p>
+                      <span className="journal-read">
+                        Baca cerita{" "}
+                        <span>
+                          <Arrow diagonal />
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        ))}
+        {!isIndex && (
+          <Link className="journal-all" href="/artikel">
+            Lihat semua artikel
+            <span>
+              <Arrow diagonal />
+            </span>
+          </Link>
+        )}
       </div>
     </section>
   );
