@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import DistributionExperience from "@/components/distribution-experience";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import "./distribution.css";
 
 export const metadata: Metadata = {
@@ -10,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function DistributionPage() {
-  return <DistributionExperience />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Distribusi", "/distribusi"]])} />
+      <DistributionExperience />
+    </>
+  );
 }
